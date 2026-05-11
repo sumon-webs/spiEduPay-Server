@@ -1,14 +1,14 @@
 const express = require('express');
 const app = express();
 const cors = require('cors')
-const port = 5000;
-
+const port = process.env.PORT;
+require('dotenv').config()
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
 app.use(cors())
 app.use(express.json())
 
-const uri = "mongodb+srv://spi-edupay:dLqqMlBXRvClk2Mc@cluster0.waudx4i.mongodb.net/?appName=Cluster0";
+const uri = process.env.MONGODB_URI
 
 app.get('/', (req, res) => {
     res.send("Home")
